@@ -15,6 +15,6 @@ for name in ('playlink.js', 'engine.js', 'app.js'):
 for name, mime in [('splash.webp', 'image/webp'), ('logo.svg', 'image/svg+xml')]:
     data = base64.b64encode((ROOT / 'assets' / name).read_bytes()).decode('ascii')
     html = html.replace('assets/' + name, 'data:' + mime + ';base64,' + data)
-out = ROOT.parent / 'Drag-nRule-v0.02.html'
+out = ROOT.parent / 'Drag-nRule-v0.03.html'
 out.write_text(html)
 print(f'Built {out.name}: {out.stat().st_size:,} bytes')

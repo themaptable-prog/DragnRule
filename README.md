@@ -1,19 +1,20 @@
-# Drag’nRule v0.02
+# Drag’nRule v0.03
 
 A standalone, cartoon territory strategy game for 1–8 rulers. Includes local play, shared-device seats, three CPU levels and a PlayLink multiplayer adapter.
 
-## What changed in v0.02
+## What changed in v0.03
 
-- Production, travel, combat and CPU decision rates are **10× slower** than v0.01. Capacities and exact one-for-one losses are unchanged. Redirect cooldowns remain 60 / 30 / 10 real seconds.
-- Every XP source grants **one tenth** of its previous award. Perk costs stay the same. Because production is slower too, production XP accrues at one hundredth of the previous rate per real second.
-- Troops leave as a compact, six-part swarm with scouts and a gap before the main body. A heading arrow makes committed movement readable.
-- **Soft & sunny** and **Comic gothic** are complete local visual styles. Each device chooses its own presentation using the moon button or Settings → Visual style. Gothic has eight corresponding gloomy palettes, caped grumpy commanders, gravestone neutrals, tiny cloaked troops, dark sails, bat confetti, and a bat-winged trophy. Mechanics, ownership and host settings do not change. The same splash illustration is used in both styles.
-- Fullscreen is requested on an interactive splash entry and on setup/start gestures when the fullscreen preference is enabled. Explicit fullscreen controls are available on the home, setup, game, pause and settings screens. Shift+F toggles fullscreen during play. An automatic splash timeout does not attempt fullscreen without a gesture. Browsers retain control over whether fullscreen is permitted.
-- Existing v0.01 saves import automatically. In-flight movement is slowed and banked unspent XP is divided by ten **once**. Already bought perks, counts, stats and progress are kept. Use v0.02 on every connected device; v0.01 and v0.02 are different multiplayer protocols.
+- **Locked game speed:** the v0.02 pace is the minimum. Default is twice that pace, with options up to five times the new default. Production, travel, combat, CPU timing and cooldowns use the same match clock. UI motion remains in real time. Speed cannot be changed during a match, series or campaign.
+- **Short frontier campaign:** multiple patch and district rounds advance through connected geographical areas, followed by exactly one global finale. See the campaign section below.
+- **Single round and best of three:** both default to zero perks and do not earn campaign XP. Optional equal starting budgets allow custom builds without a winner gaining extra power between series rounds.
+- **Drag feedback:** legal targets have softly breathing borders and a wave through their fill; gathered sources have a striped highlight; the current valid drop target expands and springs back on release. Moving away relaxes its expansion. CPUs expose their source/target intent for about 0.55 real seconds before committing. Committed movement has no heading arrow.
+- **Default neutral defence is zero.** Inactive land uses a distinct slate/ink colour, while playable land keeps its own tile colours and counters.
+- **Individual units first:** every visible moving/fighting unit gets its own dot while the device can comfortably draw them. The local rendering budget starts near 1,000 marks and adapts between 400 and 1,800 using frame timing and canvas command cost. Larger armies use grouped symbols; exact simulation counts never change. Offscreen armies do not consume that drawing budget.
+- Both complete visual styles remain local to each device, with the same single splash illustration. Fullscreen controls remain available throughout the menus and battlefield.
 
 ## Play immediately
 
-**The simplest option:** open `Drag-nRule-v0.02.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
+**The simplest option:** open `Drag-nRule-v0.03.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
 
 **If using this extracted folder:** open `index.html`. Keep the other files and `assets` folder beside it.
 
@@ -25,7 +26,7 @@ Tap the splash artwork or wait briefly. Choose **Let’s rule**, choose your rul
 - Tap your selected territory to inspect its exact count and capacity.
 - Use the coloured ruler buttons to switch between humans sharing one device.
 - Wheel/pinch to zoom; drag empty or inactive space to pan; the fit button recentres the battlefield.
-- Keyboard: 1–8 selects your ruler; F fits; Escape pauses or cancels selection. Focus the canvas and use Tab / Shift+Tab to cycle territories, then Enter to select/send.
+- Keyboard: 1–8 selects your ruler; F fits; Shift+F toggles fullscreen; G switches this device’s visual style; Escape pauses or cancels selection. Focus the canvas and use Tab / Shift+Tab to cycle territories, then Enter to select/send.
 
 Only **Sharing is caring** divides a force. Ordinary moves do not split a combined garrison.
 
@@ -75,27 +76,50 @@ The world has 62 realms. Each realm contains 32 districts; each district contain
 
 | Tier | Territory | Base capacity | Base production |
 |---|---|---:|---:|
-| 1 | Patch | 30 | 0.18 troops/second |
-| 2 | District | 100 | 0.6 troops/second |
-| 3 | Realm | 1,000,000 | 6,000 troops/second |
+| 1 | Patch | 30 | 0.36 troops/real second |
+| 2 | District | 100 | 1.2 troops/real second |
+| 3 | Realm | 1,000,000 | 12,000 troops/real second |
 
-The optional capacity/production rule scales the whole table by ½, 1 or 2. Capacity and production perks then act independently.
+This table uses the new default speed. At minimum speed the rates are halved; at maximum they are five times these rates. The optional capacity/production rule scales the whole table by ½, 1 or 2. Capacity and production perks then act independently.
 
-A standard campaign has three battlefields: patches, then districts, then the global realm battlefield. Conquer **every** active territory to win a round. A one-ruler game is a solo neutral-conquest challenge; it does not award an immediate win. Quick match ends after its selected starting tier.
+A campaign has geographical progress rather than a fixed round count:
 
-Between rounds, earned XP and perks carry forward. Completed territory stays in the campaign record. Conquered child territories promote to ownership of their parents on the next battlefield. Troop counts reset to the next tier’s starting allowance. Other rulers receive fresh, unused origins and return after elimination. At the global tier, every realm is active and elimination is final.
+1. **Tier 1 — patch frontier:** the home frontier contains 16 connected districts inside the chosen starting realm. Rounds clear connected groups of those districts using their patches.
+2. **Tier 2 — district conquest:** the campaign opens a nearby connected cluster of realms on the same continent. Its size scales with player count and the configured battlefield minimum, aiming for a shorter district chapter. Smaller starting continents naturally make shorter campaigns.
+3. **Tier 3 — one global finale:** all 62 realms become the final battlefield. Capture the entire world to finish.
 
-Local battlefields include complete neighbouring subdivisions, so their count may exceed the configured minimum. The default target is `8 + 3 × (rulers − 1)`. Custom settings must fit the chosen continent at district scale; Pip supports at most 32 districts.
+Completed territories keep their recorded owner. Fully resolved child sets promote to parent ownership; when different players won children, the parent uses the majority, with the latest winner breaking a tie. The atlas shows completed district ownership and the current battle area.
+
+The next local battle picks a connected component of fresh frontier territory. Small leftovers are combined where possible, and nearby completed tiles can provide the minimum battlefield area. This bounds ordinary battlefield size instead of pulling an entire continent into a late district round.
+
+After each campaign round, XP and perks carry into sequential shopping. Troops reset to the next battlefield’s starting allowance. Returning rulers receive footholds; if the immediate battlefield has no unused foothold, one is contested from the surrounding recorded territory. Starting-territory perks reserve additional nearby footholds, and battlefields grow when necessary to fit them. The global finale has permanent elimination.
+
+At default region rules, with no extra-start perks, structural progression checks produced:
+
+| Players | Starting area | Patch rounds | District rounds | Global finale | Total |
+|---|---|---:|---:|---:|---:|
+| 1 | Bumblemain | 16 | 15 | 1 | 32 |
+| 2 | Bumblemain | 8 | 15 | 1 | 24 |
+| 4 | Bumblemain | 8 | 15 | 1 | 24 |
+| 8 | Bumblemain | 5 | 16 | 1 | 22 |
+| 2 | Pip | 9 | 2 | 1 | 12 |
+| 8 | Pip | 6 | 1 | 1 | 8 |
+
+These checks advance round winners directly to validate progression. They are not measured CPU-play completion times. Perks, player count, starting geography and custom minimums can change the round count. The shorter campaign favours choosing a build rather than completing all 33 perk purchases.
+
+**Single round** ends after one battlefield at the selected starting tier. **Best of three** ends when a ruler wins twice. With three or more rulers, a three-round tie gets one deciding round among the tied leaders; nonleaders spectate that decider. Both modes start without perks by default. Optional budgets of 300 / 600 / 1,200 XP are equal for every ruler, spent before round one, and builds remain fixed across a series. These modes do not write campaign conquest ownership or earn campaign XP.
+
+A one-ruler game remains a neutral-conquest challenge; it does not award an immediate win. Conquer **every** active territory to win any round.
 
 ## Combat and movement
 
 - **One attacker removes one defender and is lost.** An additional surviving attacker is needed to capture a territory left at zero. One unit captures an already empty territory.
 - Ownership changes do not cancel incoming attacks. Queued enemies continue against the new owner.
-- Each destination has a shared combat clock at 4 beats per second. Attacking players rotate fairly through its ordinary slot. Seven attackers do not multiply its base loss rate.
+- Each destination has a shared combat clock at 4 beats per match second (8 per real second at default speed). Attacking players rotate fairly through its ordinary slot. Seven attackers do not multiply its base loss rate.
 - Tier 2/3 use larger integer arithmetic batches per beat to preserve playable battle duration. Every casualty remains exactly one-for-one; batches never let one attacker kill several defenders.
 - Many little hands permits up to three additional slots when distinct source territories of that player are actively contributing. Repeated orders from one source do not create extra source slots.
 - Orders reserve troops immediately on release. The source can produce new troops while the committed force launches. Source capture does not change the travelling force’s owner.
-- Swarms launch in six discrete groups of approximately 5%, 10%, 20%, 50%, 10% and 5%. The first two scout groups leave at the start, then there is a visible gap before the last 85% leave together in a short burst. Integer rounding conserves every troop. The base launch finishes at 2.2 seconds; launch upgrades shorten it. There is no continuous per-frame stream. Visual marching marks are bounded samples; exact counts are authoritative.
+- Swarms launch in six discrete groups of approximately 5%, 10%, 20%, 50%, 10% and 5%. The first two scout groups leave at the start, then there is a visible gap before the last 85% leave together in a short burst. Integer rounding conserves every troop. The base launch finishes at 2.2 match seconds; launch upgrades shorten it. A real-time scout gap of approximately half a second is preserved even at the fastest game speed. There is no continuous per-frame stream. Visual marching marks are bounded samples; exact counts are authoritative.
 - Routes obey the selected shared-border limit. Intermediate land territories are passed without interacting. Sea links join coastal realms, with ocean routes avoiding intervening landmasses.
 - Sailing speed changes only while the cohort is on the ocean part of its route. The little boat disappears on land.
 - Friendly reinforcements may exceed normal capacity. Production stops above the normal cap and resumes below it; overflow is not permanently added to the normal cap.
@@ -116,7 +140,7 @@ All eleven perks have three purchasable levels, with each level costing the list
 | Room for more | 80 | Capacity +25 / 50 / 75% |
 | Out you pop | 55 | Release-speed factor +20 / 40 / 60%, shortening launch duration |
 | Happy feet | 65 | Land speed +15 / 30 / 45% |
-| Second thoughts | 95 | Redirect every 60 / 30 / 10 simulation seconds |
+| Second thoughts | 95 | Redirect every 60 / 30 / 10 match seconds; the UI countdown shows real seconds |
 | Sharing is caring | 90 | All neighbours / chosen neighbours / chosen reachable destinations |
 | Bring a neighbour | 120 | 1 / 2 / 3 extra adjacent starting territories |
 | Whatever floats | 90 | Sailing at 45 / 70 / 100% of current land speed |
@@ -128,17 +152,17 @@ At global entry, anyone without sailing spends up to 90 banked XP on its first l
 
 Sharing level 1 distributes equally among valid neighbours plus home, leaving division remainders at home. At levels 2/3, double-tap the source, tap destinations to toggle them, then double-tap the source to commit. Sharing level 3 overrides the normal border limit, but still requires a valid land/sea route. Redirection likewise allows any reachable destination; neither perk grants sailing.
 
-Marching visuals use five count bands: individual dots, ringed squads (10+), pennants (100+), square standards (1,000+) and golden banners (100,000+). Their quantity is sampled to maintain similar screen density across tiers. They are not a second, rounded troop accounting system.
+When grouping is needed, marching visuals use count bands: individual dots, ringed squads (10+), pennants (100+), square standards (1,000+) and golden banners (100,000+). Individual dots remain one-for-one below the local rendering budget; grouped marks are used only under greater visible load. They are not a second, rounded troop accounting system.
 
 ## CPU personalities
 
 All CPUs have the same rules, production and XP as humans. None reads hidden information or receives a resource bonus; the board is fully visible to everyone.
 
-- **Easy · Daydreamer:** thinks roughly every 28 seconds, picks less efficient targets and sometimes attacks with insufficient force.
-- **Medium · Schemer:** thinks roughly every 14 seconds, favours affordable captures and brings rear garrisons toward contested frontiers.
-- **Hard · Mastermind:** thinks roughly every 6.5 seconds, evaluates legal grouped attacks and reinforces the frontier.
+- **Easy · Daydreamer:** thinks roughly every 28 match seconds (14 real seconds at default), picks less efficient targets and sometimes attacks with insufficient force.
+- **Medium · Schemer:** thinks roughly every 14 match seconds (7 real seconds at default), favours affordable captures and brings rear garrisons toward contested frontiers.
+- **Hard · Mastermind:** thinks roughly every 6.5 match seconds (3.25 real seconds at default), evaluates legal grouped attacks and reinforces the frontier.
 
-Decision times vary by ±20%. Current CPUs do not use scatter or redirection; their difficulty comes from target selection, coordination and reaction time.
+Decision times vary by ±20%. Each move has a visible intent before commitment, and the host revalidates the move when that intent commits. Medium/hard CPUs can chip away at a full enemy frontier rather than waiting indefinitely for a guaranteed capture. Current CPUs do not use scatter or redirection; their difficulty comes from target selection, coordination and reaction time.
 
 ## Saves and comfort
 
@@ -157,6 +181,19 @@ Sound is generated locally, with no audio download. Reduced motion removes scree
 Simulation and visual swarm counts are deliberately bounded. Up to 160 committed source orders can be active at once; commands exceeding that transient limit are rejected rather than growing an unbounded simulation. A guest with an obsolete state may receive a rejected-command message and a fresh snapshot. There is no background server, cloud account, automatic host election or permanent cross-campaign power progression.
 
 ## Developer checks
+
+### Speed choices
+
+| Setup option | Versus v0.02 | Versus the new default |
+|---|---:|---:|
+| Minimum | 1× | 0.5× |
+| Default | 2× | 1× |
+| Faster | 4× | 2× |
+| Faster | 6× | 3× |
+| Faster | 8× | 4× |
+| Maximum | 10× | 5× |
+
+The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.03 checkpoints retain their locked speed. All connected devices must use v0.03.
 
 The moon button or G during play toggles the visual style on this device. Style preferences never enter the shared lobby settings or campaign checkpoint.
 

@@ -1,24 +1,23 @@
-# Drag’nRule v0.02 — validation record
+# Drag’nRule v0.03 — validation record
 
 ## Passed
 
-- **27 engine scenarios.** The original 22 combat, geography, route, troop conservation, ownership, progression and save-validation scenarios remain covered. Five additional scenarios check one-tenth production/travel/combat rates, exact 5/10/20/50/10/5 launches with a scout gap, integer conservation for tiny swarms, one-tenth XP awards, and one-time v0.01 save migration.
-- **Interface and native canvas.** Setup, pointer dragging, friendly reinforcement, actual main-cohort rendering, pause/resume, sequential perk shopping, tier transitions and saved-game resume pass through the real app. Both soft and gothic battlefield/atlas drawing code execute against a native canvas renderer. The gothic battlefield rendering was inspected visually.
-- **Local style scope.** Toggling style preserves the exact game checkpoint; local preferences persist; gothic perk names appear. A simulated multiplayer guest can choose gothic while the host remains soft, and subsequent snapshots preserve those independent choices. No visual-style field enters the shared rules.
-- **Fullscreen entry points.** The splash gesture and explicit fullscreen controls call the fullscreen API in the DOM harness. Browser permission and device support remain outside the harness.
-- **Multiplayer adapter.** Two simulated transports verify host authority, seat ownership, command acknowledgements, duplicate suppression, synchronised pause, compact checkpoint validation and multiple player seats on one device. The actual PlayLink panel also initialises in the interface harness.
-- **Standalone edition.** All scripts and images are embedded; no external stylesheet or script is required. The bundled page starts a playable battlefield with no application errors in the DOM harness.
-- **Stress exercise.** Eight hard CPUs, Tier 3, all-range movement and all-source grouping ran for 120 real-rate simulated seconds. Counts remained nonnegative safe integers. The observed peak was 132 in-flight cohorts, and the final raw checkpoint was approximately 90 KB.
+- **37 engine scenarios.** Previous combat, route, exact casualty, troop conservation, saves, swarm distribution and XP checks remain covered. New coverage includes connected frontier progression, exactly one global finale, zero-defence neutrals, speed locking and all six speed values, perk-free single rounds and global ferry access, best-of-three wins and multiplayer tie-breaking, equal-budget preparation, visible/cancellable CPU intents, one-for-one small-army drawing, bounded heavy-army grouping, and all extra starting footholds on the tiny continent.
+- **Campaign structure probes.** Completed campaign progression for 1, 2, 4 and 8 rulers on both Bumblemain and Pip. Checkpoints remained valid throughout, and every campaign had exactly one Tier 3 round. Winners were advanced directly; these tests validate structure rather than live balance or duration. Results are included in `tests/campaign-results.json`.
+- **Interface and native canvas.** Setup defaults, speed and mode controls, legal drag target inspection, hover targeting, pointer release, reinforcement, individual mark counts, pause/resume, shopping, repeated frontier rounds, tier promotion and saved-game resume. Soft and gothic rendering execute against a native canvas. The legal-target/source/hover rendering was inspected visually.
+- **Public mode flows.** Single-round and best-of-three modes were started through setup, defaulted to no perks, retained the selected speed, and reached their correct completed screens.
+- **Local presentation.** Both visual styles remain independent between simulated clients and survive shared snapshots. Committed movement has no heading arrow.
+- **Multiplayer adapter.** Two simulated transports verify host authority, seat ownership, acknowledgements, duplicate suppression, shared pause, checkpoint validation and multi-seat devices. The actual PlayLink panel initialises in the DOM harness.
+- **Standalone edition.** Embedded scripts and assets start a playable battlefield without external runtime files.
 - JavaScript syntax checks and ZIP integrity verification.
-- The splash image bytes are unchanged from v0.01; both styles use that one illustration.
 
-## Not verified here
+## Remaining device checks
 
-Live WebRTC connections between physical devices, camera scanning, actual browser fullscreen permissions, real touchscreen/browser layout, and completed live host handoff remain unverified. Native-canvas and DOM checks do not replace those device checks.
+Real WebRTC pairing, camera scanning, actual fullscreen permissions, touch/browser layout and completed live host handoff remain unverified. The adaptive rendering budget is a timing heuristic; physical device performance and visual polish still benefit from playtesting. No complete live CPU campaign duration or balance claim is made.
 
 ## Reproduce
 
-No packages are required to play. Optional checks use Node.js 24:
+No packages are required to play. Optional tests use Node.js 24:
 
 ```sh
 node tests/engine.test.cjs
