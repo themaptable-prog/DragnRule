@@ -1,0 +1,16 @@
+{
+  "interface": "PASS",
+  "nativeCanvas": true,
+  "errors": []
+}
+{
+  "networkAdapter": "PASS",
+  "acknowledgements": true,
+  "duplicateProtection": true,
+  "seatPermissions": true,
+  "sharedDeviceSeats": true,
+  "handoffBytes": 7212,
+  "errors": []
+}
+Single-round and best-of-three public setup: PASS
+Three nonempty perk layouts and unobstructed click dismissal: PASS

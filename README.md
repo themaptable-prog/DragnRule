@@ -1,18 +1,22 @@
-# Drag’nRule v0.04
+# Drag’nRule v0.05
 
 A standalone, cartoon territory strategy game for 1–8 rulers. Includes local play, shared-device seats, three CPU levels and a PlayLink multiplayer adapter.
 
-## What changed in v0.04
+## What changed in v0.05
 
-- **More capable CPUs.** Earlier opening moves and faster decisions. Medium/hard CPUs reinforce incoming threats, coordinate legal multi-source attacks, avoid duplicating forces already heading to a target, and move reserves through friendly chains. Hard CPUs can evacuate an overwhelmed foothold. They still use normal production, capacities, movement limits, visible information and earned perks; there is no hidden resource multiplier.
-- **XP progression in a series.** Best-of-three now earns the same activity and victory XP as campaigns, and each participating ruler receives a base **60 XP intermission grant** before another round. Everyone, human or CPU, uses the same grant and prices. CPUs shop automatically; humans make their choices in turn. Perks and banked XP carry through the series and reset for a new game. Single rounds still default to no perks and do not earn campaign/series XP.
-- **A perk summary before every round.** The battlefield is frozen while you review actual purchased perk levels. Click/tap the screen to cycle three layouts: perks with their owners, players with their perks, and a comparison table. Direct layout buttons and left/right arrow keys are also available. The comparison has no vertical gridlines and only very faint row separators. The chosen layout is remembered independently on each device.
-- **Ready, then start.** Local play starts with the summary’s Start match button. In multiplayer, every device controlling a human ruler marks ready, then the host starts. CPUs and spectators do not block readiness. No production, movement, combat or CPU actions run during the summary. The same review appears after shopping before the next round.
-- **Dismiss celebrations immediately.** Moving a mouse/pen pointer over the page, pressing/tapping, or clicking stops streamers and confetti. The dismissal does not swallow the click on Next or another control. The victory result and trophy remain available.
+- Hovering or clicking stops **new** streamers and confetti. Existing pieces continue falling, fading and expiring naturally. The click still activates the control underneath.
+- A new comic gothic splash/hero illustration follows this device’s local visual style. The original sunny illustration remains available.
+- Marching units and their boats/accessories render at twice their former size. Swarm spacing increases with them; region character markers are about 13% smaller.
+- Each ruler has a colour picker and a clickable character preview in Rulers setup. Click to cycle six paired styles: Little ruler / Little count, Crown club / Thorn throne, Sprout scout / Midnight sprout, Star wizard / Moon wizard, Trail buddy / Crypt keeper, Kitty captain / Bat kitty. Each palette colours the characters. All styles have a light and dark counterpart. The chosen identity is saved and shared; the display theme stays local to each device.
+- Drag previews are broad curved ribbons with a soft wobble. They are clipped to the source and reachable territories, and valid destinations have centre-area aim guides. There is still no arrow after committing an order.
+- Selection, source grouping, tap actions and drops activate within a territory’s central area rather than at its border. Entering a destination’s centre expands it; leaving relaxes it; committing snaps it back.
+- Runtime assets use release-version URLs, avoiding stale scripts/styles when the new index is loaded. Upload the whole release folder, including both splash images. All connected devices should run v0.05.
+
+v0.04 CPU improvements, campaign/series XP and the three pre-match summary layouts remain included. Existing v0.01–v0.04 saves remain accepted; old rulers use the original totem until a new setup choice is made.
 
 ## Play immediately
 
-**The simplest option:** open `Drag-nRule-v0.04.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
+**The simplest option:** open `Drag-nRule-v0.05.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
 
 **If using this extracted folder:** open `index.html`. Keep the other files and `assets` folder beside it.
 
@@ -191,7 +195,7 @@ Simulation and visual swarm counts are deliberately bounded. Up to 160 committed
 | Faster | 8× | 4× |
 | Maximum | 10× | 5× |
 
-The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.04 checkpoints retain their locked speed. All connected devices must use v0.04. Existing v0.03 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
+The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.05 checkpoints retain their locked speed. All connected devices must use v0.05. Existing v0.03 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
 
 The moon button or G during play toggles the visual style on this device. Style preferences never enter the shared lobby settings or campaign checkpoint.
 

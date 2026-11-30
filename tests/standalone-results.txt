@@ -1,0 +1,6 @@
+{
+  "standalone": "PASS",
+  "inlineScripts": 3,
+  "regions": 20,
+  "errors": []
+}

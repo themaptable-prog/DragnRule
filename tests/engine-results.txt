@@ -1,0 +1,97 @@
+PASS The globe is deterministic: eight continents and 62 realms
+PASS Every selected origin supports a connected eight-player local battlefield
+PASS One attacker against one defender leaves zero defence and no capture
+PASS One attacker captures an empty neutral or hostile territory
+PASS Bulk Tier 3 combat remains exactly one-for-one
+PASS Seven attacking players share one defender clock rather than multiplying damage
+PASS A capture continues against the new owner and conserves surviving troops
+PASS Additional-source pressure counts distinct source territories and respects perk level
+PASS Friendly reinforcements exceed capacity but overflow does not produce
+PASS A committed order conserves troops through release, travel and friendly arrival
+PASS Ordinary moves obey range, group size and ownership
+PASS Sharing keeps an equal home share and does not mint troops
+PASS Redirection is perk-gated and uses a campaign-time cooldown
+PASS Sea travel is gated, has real land/ocean segments, and connects the globe
+PASS Elimination waits for travelling and queued attackers
+PASS Saving and restoring preserves committed swarms, combat queues, perks and outcome
+PASS Campaign progresses through connected fresh frontiers and a single globe finale
+PASS Solo play requires conquering the map, not just having the sole player seat
+PASS Invalid setup values and malformed saves are rejected
+PASS Normal movement cannot split a combined army; distribution needs its perk
+PASS Sea routes remain over ocean between embarkation and landing
+PASS Malformed movement paths and duplicate player IDs cannot be restored
+PASS Production, travel and combat run at one tenth of the original pace
+PASS A hundred troops launch as exactly 5, 10, 20, 50, 10, 5 with a scout gap
+PASS Small swarms conserve every integer troop, including one-unit captures
+PASS All XP sources award one tenth, with the study multiplier applied afterward
+PASS Old saves migrate their travelling speed and banked XP exactly once
+PASS Default neutral defence is zero and match speed is 2, with the prior pace as minimum
+PASS Every allowed speed advances the same match simulation proportionally and survives saves
+PASS Single rounds have no perks or earned XP, while global ferry access does not buy a perk
+PASS Best of three earns XP and upgrades between rounds, then ends on two wins
+PASS A multiplayer three-way series tie gets a deciding round after intermission shopping
+PASS Optional equal perk budgets prepare builds before the first non-campaign round
+PASS CPUs show a selection intent before committing and cannot commit an invalidated intent
+PASS Small visible armies render one mark per troop, including high-tier forces
+PASS Heavy swarm grouping stays bounded and conserves represented unit totals
+PASS Eight rulers can each receive all four starting territories on the tiny continent
+PASS Pre-match review freezes production and commands until all human seats are ready
+PASS Briefing readiness, series bonus ledger and earned perks survive saving and restoration
+PASS CPUs buy a tangible bonus from their series XP before the next match
+PASS Medium CPU reinforces a threatened territory using safe nearby reserves
+PASS CPU avoids duplicating an attack already covered by its in-flight force
+PASS Hard CPU can evacuate an overwhelmed last foothold into a reachable empty territory
+PASS Fast-series CPUs choose a bonus that still affects play at the selected speed
+PASS Totem identities and custom colours survive checkpoints and reject invalid choices
+PASS Existing v0.04 saves without totem choices remain playable
+{
+  "tests": 46,
+  "passed": [
+    "The globe is deterministic: eight continents and 62 realms",
+    "Every selected origin supports a connected eight-player local battlefield",
+    "One attacker against one defender leaves zero defence and no capture",
+    "One attacker captures an empty neutral or hostile territory",
+    "Bulk Tier 3 combat remains exactly one-for-one",
+    "Seven attacking players share one defender clock rather than multiplying damage",
+    "A capture continues against the new owner and conserves surviving troops",
+    "Additional-source pressure counts distinct source territories and respects perk level",
+    "Friendly reinforcements exceed capacity but overflow does not produce",
+    "A committed order conserves troops through release, travel and friendly arrival",
+    "Ordinary moves obey range, group size and ownership",
+    "Sharing keeps an equal home share and does not mint troops",
+    "Redirection is perk-gated and uses a campaign-time cooldown",
+    "Sea travel is gated, has real land/ocean segments, and connects the globe",
+    "Elimination waits for travelling and queued attackers",
+    "Saving and restoring preserves committed swarms, combat queues, perks and outcome",
+    "Campaign progresses through connected fresh frontiers and a single globe finale",
+    "Solo play requires conquering the map, not just having the sole player seat",
+    "Invalid setup values and malformed saves are rejected",
+    "Normal movement cannot split a combined army; distribution needs its perk",
+    "Sea routes remain over ocean between embarkation and landing",
+    "Malformed movement paths and duplicate player IDs cannot be restored",
+    "Production, travel and combat run at one tenth of the original pace",
+    "A hundred troops launch as exactly 5, 10, 20, 50, 10, 5 with a scout gap",
+    "Small swarms conserve every integer troop, including one-unit captures",
+    "All XP sources award one tenth, with the study multiplier applied afterward",
+    "Old saves migrate their travelling speed and banked XP exactly once",
+    "Default neutral defence is zero and match speed is 2, with the prior pace as minimum",
+    "Every allowed speed advances the same match simulation proportionally and survives saves",
+    "Single rounds have no perks or earned XP, while global ferry access does not buy a perk",
+    "Best of three earns XP and upgrades between rounds, then ends on two wins",
+    "A multiplayer three-way series tie gets a deciding round after intermission shopping",
+    "Optional equal perk budgets prepare builds before the first non-campaign round",
+    "CPUs show a selection intent before committing and cannot commit an invalidated intent",
+    "Small visible armies render one mark per troop, including high-tier forces",
+    "Heavy swarm grouping stays bounded and conserves represented unit totals",
+    "Eight rulers can each receive all four starting territories on the tiny continent",
+    "Pre-match review freezes production and commands until all human seats are ready",
+    "Briefing readiness, series bonus ledger and earned perks survive saving and restoration",
+    "CPUs buy a tangible bonus from their series XP before the next match",
+    "Medium CPU reinforces a threatened territory using safe nearby reserves",
+    "CPU avoids duplicating an attack already covered by its in-flight force",
+    "Hard CPU can evacuate an overwhelmed last foothold into a reachable empty territory",
+    "Fast-series CPUs choose a bonus that still affects play at the selected speed",
+    "Totem identities and custom colours survive checkpoints and reject invalid choices",
+    "Existing v0.04 saves without totem choices remain playable"
+  ]
+}
