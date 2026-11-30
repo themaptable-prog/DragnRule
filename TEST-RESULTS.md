@@ -1,29 +1,28 @@
-# Drag’nRule v0.01 — validation record
+# Drag’nRule v0.02 — validation record
 
 ## Passed
 
-- **22 engine scenarios:** deterministic geography; connected minimum-size battlefields at all 62 origins; one attacker versus one defender; empty-region capture; exact Tier 3 casualty accounting; seven-player fair combat; ownership changes under queued attacks; source-based pressure; overflow; troop conservation across launch/travel/arrival; move range, source-count and ownership checks; equal distribution; redirect gating/cooldown; sea gating/connectivity; elimination with forces still travelling; save/restore determinism; tier progression and inherited ownership; solo victory conditions; setup/save rejection; ordinary moves cannot split a force; ocean routes avoid land; malformed path and duplicate-player save rejection.
-- **Real application DOM harness:** the actual PlayLink module initialises without application errors; setup tabs; eight themes; three-player setup; shared-device seat switching; pointer drag release; tap-to-reinforce; pause/resume; atlas; perk inspection; victory; purchase and sequential shop handover; device management during shopping; Tier 2 transition; compact saved-game reload.
-- **Native canvas rendering:** the battlefield and atlas drawing code run against a native canvas renderer, rather than only no-op drawing stubs. The internal battlefield rendering was inspected visually.
-- **Two-client simulated transport:** host authority; rejection of commands for another device’s seat; guest commands; authoritative state updates; acknowledgements; duplicate command suppression; shared pause; compact handoff checkpoint validation; two player seats on one device; loss of permission after reassignment.
-- **Stress exercise:** eight hard CPUs, all-range movement and all-source grouping, Tier 3, 120 simulated seconds. Troop counts remained nonnegative safe integers. After cohort bounding, the observed peak was 786 in-flight cohorts; the final raw checkpoint was approximately 466 KB. The wire format deduplicates movement paths further.
-- **Single-file edition:** all three embedded scripts load; every image is embedded; no external scripts or stylesheets are required; setup starts a playable battlefield without application errors in the DOM harness.
-- JavaScript syntax checks on the engine and application.
+- **27 engine scenarios.** The original 22 combat, geography, route, troop conservation, ownership, progression and save-validation scenarios remain covered. Five additional scenarios check one-tenth production/travel/combat rates, exact 5/10/20/50/10/5 launches with a scout gap, integer conservation for tiny swarms, one-tenth XP awards, and one-time v0.01 save migration.
+- **Interface and native canvas.** Setup, pointer dragging, friendly reinforcement, actual main-cohort rendering, pause/resume, sequential perk shopping, tier transitions and saved-game resume pass through the real app. Both soft and gothic battlefield/atlas drawing code execute against a native canvas renderer. The gothic battlefield rendering was inspected visually.
+- **Local style scope.** Toggling style preserves the exact game checkpoint; local preferences persist; gothic perk names appear. A simulated multiplayer guest can choose gothic while the host remains soft, and subsequent snapshots preserve those independent choices. No visual-style field enters the shared rules.
+- **Fullscreen entry points.** The splash gesture and explicit fullscreen controls call the fullscreen API in the DOM harness. Browser permission and device support remain outside the harness.
+- **Multiplayer adapter.** Two simulated transports verify host authority, seat ownership, command acknowledgements, duplicate suppression, synchronised pause, compact checkpoint validation and multiple player seats on one device. The actual PlayLink panel also initialises in the interface harness.
+- **Standalone edition.** All scripts and images are embedded; no external stylesheet or script is required. The bundled page starts a playable battlefield with no application errors in the DOM harness.
+- **Stress exercise.** Eight hard CPUs, Tier 3, all-range movement and all-source grouping ran for 120 real-rate simulated seconds. Counts remained nonnegative safe integers. The observed peak was 132 in-flight cohorts, and the final raw checkpoint was approximately 90 KB.
+- JavaScript syntax checks and ZIP integrity verification.
+- The splash image bytes are unchanged from v0.01; both styles use that one illustration.
 
 ## Not verified here
 
-- Real WebRTC pairing or gameplay between physical devices.
-- Camera scanning, public PeerJS connectivity, real disconnect/rejoin or completed live host handoff.
-- Real-browser layout, browser audio/fullscreen permissions, or physical touchscreen gestures. The available cloud browser could not reach the local development server. The DOM/pointer and native-canvas checks above do not substitute for a browser/device playtest.
+Live WebRTC connections between physical devices, camera scanning, actual browser fullscreen permissions, real touchscreen/browser layout, and completed live host handoff remain unverified. Native-canvas and DOM checks do not replace those device checks.
 
 ## Reproduce
 
-No installation is needed to play. Optional developer checks:
+No packages are required to play. Optional checks use Node.js 24:
 
 ```sh
 node tests/engine.test.cjs
 npm install
 npm run test:ui
+npm run test:standalone
 ```
-
-Node.js 24 is recommended for the optional development dependencies. Test results are observations for this build, not a guarantee of network compatibility or balance on every device.

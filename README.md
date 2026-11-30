@@ -1,10 +1,19 @@
-# Drag’nRule v0.01
+# Drag’nRule v0.02
 
 A standalone, cartoon territory strategy game for 1–8 rulers. Includes local play, shared-device seats, three CPU levels and a PlayLink multiplayer adapter.
 
+## What changed in v0.02
+
+- Production, travel, combat and CPU decision rates are **10× slower** than v0.01. Capacities and exact one-for-one losses are unchanged. Redirect cooldowns remain 60 / 30 / 10 real seconds.
+- Every XP source grants **one tenth** of its previous award. Perk costs stay the same. Because production is slower too, production XP accrues at one hundredth of the previous rate per real second.
+- Troops leave as a compact, six-part swarm with scouts and a gap before the main body. A heading arrow makes committed movement readable.
+- **Soft & sunny** and **Comic gothic** are complete local visual styles. Each device chooses its own presentation using the moon button or Settings → Visual style. Gothic has eight corresponding gloomy palettes, caped grumpy commanders, gravestone neutrals, tiny cloaked troops, dark sails, bat confetti, and a bat-winged trophy. Mechanics, ownership and host settings do not change. The same splash illustration is used in both styles.
+- Fullscreen is requested on an interactive splash entry and on setup/start gestures when the fullscreen preference is enabled. Explicit fullscreen controls are available on the home, setup, game, pause and settings screens. Shift+F toggles fullscreen during play. An automatic splash timeout does not attempt fullscreen without a gesture. Browsers retain control over whether fullscreen is permitted.
+- Existing v0.01 saves import automatically. In-flight movement is slowed and banked unspent XP is divided by ten **once**. Already bought perks, counts, stats and progress are kept. Use v0.02 on every connected device; v0.01 and v0.02 are different multiplayer protocols.
+
 ## Play immediately
 
-**The simplest option:** open `Drag-nRule-v0.01.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
+**The simplest option:** open `Drag-nRule-v0.02.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
 
 **If using this extracted folder:** open `index.html`. Keep the other files and `assets` folder beside it.
 
@@ -66,9 +75,9 @@ The world has 62 realms. Each realm contains 32 districts; each district contain
 
 | Tier | Territory | Base capacity | Base production |
 |---|---|---:|---:|
-| 1 | Patch | 30 | 1.8 troops/second |
-| 2 | District | 100 | 6 troops/second |
-| 3 | Realm | 1,000,000 | 60,000 troops/second |
+| 1 | Patch | 30 | 0.18 troops/second |
+| 2 | District | 100 | 0.6 troops/second |
+| 3 | Realm | 1,000,000 | 6,000 troops/second |
 
 The optional capacity/production rule scales the whole table by ½, 1 or 2. Capacity and production perks then act independently.
 
@@ -82,11 +91,11 @@ Local battlefields include complete neighbouring subdivisions, so their count ma
 
 - **One attacker removes one defender and is lost.** An additional surviving attacker is needed to capture a territory left at zero. One unit captures an already empty territory.
 - Ownership changes do not cancel incoming attacks. Queued enemies continue against the new owner.
-- Each destination has a shared combat clock at 40 beats per second. Attacking players rotate fairly through its ordinary slot. Seven attackers do not multiply its base loss rate.
+- Each destination has a shared combat clock at 4 beats per second. Attacking players rotate fairly through its ordinary slot. Seven attackers do not multiply its base loss rate.
 - Tier 2/3 use larger integer arithmetic batches per beat to preserve playable battle duration. Every casualty remains exactly one-for-one; batches never let one attacker kill several defenders.
 - Many little hands permits up to three additional slots when distinct source territories of that player are actively contributing. Repeated orders from one source do not create extra source slots.
 - Orders reserve troops immediately on release. The source can produce new troops while the committed force launches. Source capture does not change the travelling force’s owner.
-- Swarms launch with a sparse head, dense middle and sparse tail. Visual marching marks are bounded samples; exact counts are authoritative.
+- Swarms launch in six discrete groups of approximately 5%, 10%, 20%, 50%, 10% and 5%. The first two scout groups leave at the start, then there is a visible gap before the last 85% leave together in a short burst. Integer rounding conserves every troop. The base launch finishes at 2.2 seconds; launch upgrades shorten it. There is no continuous per-frame stream. Visual marching marks are bounded samples; exact counts are authoritative.
 - Routes obey the selected shared-border limit. Intermediate land territories are passed without interacting. Sea links join coastal realms, with ocean routes avoiding intervening landmasses.
 - Sailing speed changes only while the cohort is on the ocean part of its route. The little boat disappears on land.
 - Friendly reinforcements may exceed normal capacity. Production stops above the normal cap and resumes below it; overflow is not permanently added to the normal cap.
@@ -97,7 +106,7 @@ Local battlefields include complete neighbouring subdivisions, so their count ma
 
 Campaign upgrades reset for a fresh campaign. Browser preferences and an unfinished campaign can be retained locally.
 
-XP before Bright spark: one XP per Tier 1-equivalent troop produced, 12 per first capture of a territory by that ruler in the round, 60 per elimination and 140 per battlefield victory. A territory only grants capture XP once per ruler per round. Production XP is normalised by tier and capacity scale.
+XP before Bright spark: 0.1 XP per Tier 1-equivalent troop produced, 1.2 per first capture of a territory by that ruler in the round, 6 per elimination and 14 per battlefield victory. A territory only grants capture XP once per ruler per round. Production XP is normalised by tier and capacity scale.
 
 All eleven perks have three purchasable levels, with each level costing the listed base price multiplied by its level number.
 
@@ -125,9 +134,9 @@ Marching visuals use five count bands: individual dots, ringed squads (10+), pen
 
 All CPUs have the same rules, production and XP as humans. None reads hidden information or receives a resource bonus; the board is fully visible to everyone.
 
-- **Easy · Daydreamer:** thinks roughly every 2.8 seconds, picks less efficient targets and sometimes attacks with insufficient force.
-- **Medium · Schemer:** thinks roughly every 1.4 seconds, favours affordable captures and brings rear garrisons toward contested frontiers.
-- **Hard · Mastermind:** thinks roughly every 0.65 seconds, evaluates legal grouped attacks and reinforces the frontier.
+- **Easy · Daydreamer:** thinks roughly every 28 seconds, picks less efficient targets and sometimes attacks with insufficient force.
+- **Medium · Schemer:** thinks roughly every 14 seconds, favours affordable captures and brings rear garrisons toward contested frontiers.
+- **Hard · Mastermind:** thinks roughly every 6.5 seconds, evaluates legal grouped attacks and reinforces the frontier.
 
 Decision times vary by ±20%. Current CPUs do not use scatter or redirection; their difficulty comes from target selection, coordination and reaction time.
 
@@ -148,6 +157,8 @@ Sound is generated locally, with no audio download. Reduced motion removes scree
 Simulation and visual swarm counts are deliberately bounded. Up to 160 committed source orders can be active at once; commands exceeding that transient limit are rejected rather than growing an unbounded simulation. A guest with an obsolete state may receive a rejected-command message and a fresh snapshot. There is no background server, cloud account, automatic host election or permanent cross-campaign power progression.
 
 ## Developer checks
+
+The moon button or G during play toggles the visual style on this device. Style preferences never enter the shared lobby settings or campaign checkpoint.
 
 No npm packages are needed to **play**. To run the optional tests, use Node.js 24:
 
