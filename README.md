@@ -1,24 +1,22 @@
-# Drag’nRule v0.03
+# Drag’nRule v0.04
 
 A standalone, cartoon territory strategy game for 1–8 rulers. Includes local play, shared-device seats, three CPU levels and a PlayLink multiplayer adapter.
 
-## What changed in v0.03
+## What changed in v0.04
 
-- **Locked game speed:** the v0.02 pace is the minimum. Default is twice that pace, with options up to five times the new default. Production, travel, combat, CPU timing and cooldowns use the same match clock. UI motion remains in real time. Speed cannot be changed during a match, series or campaign.
-- **Short frontier campaign:** multiple patch and district rounds advance through connected geographical areas, followed by exactly one global finale. See the campaign section below.
-- **Single round and best of three:** both default to zero perks and do not earn campaign XP. Optional equal starting budgets allow custom builds without a winner gaining extra power between series rounds.
-- **Drag feedback:** legal targets have softly breathing borders and a wave through their fill; gathered sources have a striped highlight; the current valid drop target expands and springs back on release. Moving away relaxes its expansion. CPUs expose their source/target intent for about 0.55 real seconds before committing. Committed movement has no heading arrow.
-- **Default neutral defence is zero.** Inactive land uses a distinct slate/ink colour, while playable land keeps its own tile colours and counters.
-- **Individual units first:** every visible moving/fighting unit gets its own dot while the device can comfortably draw them. The local rendering budget starts near 1,000 marks and adapts between 400 and 1,800 using frame timing and canvas command cost. Larger armies use grouped symbols; exact simulation counts never change. Offscreen armies do not consume that drawing budget.
-- Both complete visual styles remain local to each device, with the same single splash illustration. Fullscreen controls remain available throughout the menus and battlefield.
+- **More capable CPUs.** Earlier opening moves and faster decisions. Medium/hard CPUs reinforce incoming threats, coordinate legal multi-source attacks, avoid duplicating forces already heading to a target, and move reserves through friendly chains. Hard CPUs can evacuate an overwhelmed foothold. They still use normal production, capacities, movement limits, visible information and earned perks; there is no hidden resource multiplier.
+- **XP progression in a series.** Best-of-three now earns the same activity and victory XP as campaigns, and each participating ruler receives a base **60 XP intermission grant** before another round. Everyone, human or CPU, uses the same grant and prices. CPUs shop automatically; humans make their choices in turn. Perks and banked XP carry through the series and reset for a new game. Single rounds still default to no perks and do not earn campaign/series XP.
+- **A perk summary before every round.** The battlefield is frozen while you review actual purchased perk levels. Click/tap the screen to cycle three layouts: perks with their owners, players with their perks, and a comparison table. Direct layout buttons and left/right arrow keys are also available. The comparison has no vertical gridlines and only very faint row separators. The chosen layout is remembered independently on each device.
+- **Ready, then start.** Local play starts with the summary’s Start match button. In multiplayer, every device controlling a human ruler marks ready, then the host starts. CPUs and spectators do not block readiness. No production, movement, combat or CPU actions run during the summary. The same review appears after shopping before the next round.
+- **Dismiss celebrations immediately.** Moving a mouse/pen pointer over the page, pressing/tapping, or clicking stops streamers and confetti. The dismissal does not swallow the click on Next or another control. The victory result and trophy remain available.
 
 ## Play immediately
 
-**The simplest option:** open `Drag-nRule-v0.03.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
+**The simplest option:** open `Drag-nRule-v0.04.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
 
 **If using this extracted folder:** open `index.html`. Keep the other files and `assets` folder beside it.
 
-Tap the splash artwork or wait briefly. Choose **Let’s rule**, choose your rulers, then **Make a little history**. The default is you against one medium CPU.
+Tap the splash artwork or wait briefly. Choose **Let’s rule**, choose your rulers, then **Make a little history**. Review the perks and press **Start match**. The default is you against one medium CPU.
 
 - Drag from a territory you own to a destination, and release to commit **all** its troops.
 - Drag over other territories belonging to that same ruler to group sources. The final territory is the destination, including when reinforcing a friendly territory.
@@ -47,7 +45,7 @@ Alternatively, publish just the standalone HTML renamed to `index.html`. It alre
 3. On the guest, choose **Join lobby → Scan QR**. The guest scans the host’s invite; the host then scans the guest’s reply. Photos and pasted codes work if scanning is unavailable.
 4. Close the device panel and open **Let’s rule → Rulers**. Assign each human ruler to the appropriate connected device. One device can hold several rulers. CPUs use game seats without needing a connection of their own.
 5. Reopen **Devices** and have every connected device mark **Ready**.
-6. The host starts with **Make a little history**, or the lobby’s Start game button.
+6. The host opens the match with **Make a little history**, or the lobby’s Start game button. Every controlling device then reviews the perk summary and marks ready; the host presses **Start match** on that summary.
 
 Direct QR needs a reachable local network route, usually the same Wi-Fi. Optional PeerJS mode uses the public services documented in `PlayLink-README.md`; both devices must explicitly enable it. No TURN service is bundled, so arbitrary Internet connections are not guaranteed. A local relay helps pairing and does not provide Internet traffic forwarding.
 
@@ -107,7 +105,7 @@ At default region rules, with no extra-start perks, structural progression check
 
 These checks advance round winners directly to validate progression. They are not measured CPU-play completion times. Perks, player count, starting geography and custom minimums can change the round count. The shorter campaign favours choosing a build rather than completing all 33 perk purchases.
 
-**Single round** ends after one battlefield at the selected starting tier. **Best of three** ends when a ruler wins twice. With three or more rulers, a three-round tie gets one deciding round among the tied leaders; nonleaders spectate that decider. Both modes start without perks by default. Optional budgets of 300 / 600 / 1,200 XP are equal for every ruler, spent before round one, and builds remain fixed across a series. These modes do not write campaign conquest ownership or earn campaign XP.
+**Single round** ends after one battlefield at the selected starting tier. **Best of three** ends when a ruler wins twice. With three or more rulers, a three-round tie gets one deciding round among the tied leaders; nonleaders spectate that decider. Both modes start without perks by default; best-of-three then earns XP and offers shopping between its rounds. Optional budgets of 300 / 600 / 1,200 XP are equal for every ruler, spent before round one, and builds can grow through earned series XP between rounds. Neither mode writes campaign conquest ownership; only the series earns ongoing XP.
 
 A one-ruler game remains a neutral-conquest challenge; it does not award an immediate win. Conquer **every** active territory to win any round.
 
@@ -128,9 +126,9 @@ A one-ruler game remains a neutral-conquest challenge; it does not award an imme
 
 ## XP and perks
 
-Campaign upgrades reset for a fresh campaign. Browser preferences and an unfinished campaign can be retained locally.
+Campaign and series upgrades reset for a fresh game. Browser preferences and an unfinished campaign can be retained locally.
 
-XP before Bright spark: 0.1 XP per Tier 1-equivalent troop produced, 1.2 per first capture of a territory by that ruler in the round, 6 per elimination and 14 per battlefield victory. A territory only grants capture XP once per ruler per round. Production XP is normalised by tier and capacity scale.
+Campaign/series XP before Bright spark: 0.1 XP per Tier 1-equivalent troop produced, 1.2 per first capture of a territory by that ruler in the round, 6 per elimination and 14 per battlefield victory. A territory only grants capture XP once per ruler per round. Before a non-final series intermission, each ruler who participated also receives a 60 XP base grant; Bright spark applies to that grant too. It is recorded once per round, survives save/rejoin, and is not awarded again by reopening the shop. No intermission grant is needed after the final deciding match. Production XP is normalised by tier and capacity scale.
 
 All eleven perks have three purchasable levels, with each level costing the listed base price multiplied by its level number.
 
@@ -158,9 +156,9 @@ When grouping is needed, marching visuals use count bands: individual dots, ring
 
 All CPUs have the same rules, production and XP as humans. None reads hidden information or receives a resource bonus; the board is fully visible to everyone.
 
-- **Easy · Daydreamer:** thinks roughly every 28 match seconds (14 real seconds at default), picks less efficient targets and sometimes attacks with insufficient force.
-- **Medium · Schemer:** thinks roughly every 14 match seconds (7 real seconds at default), favours affordable captures and brings rear garrisons toward contested frontiers.
-- **Hard · Mastermind:** thinks roughly every 6.5 match seconds (3.25 real seconds at default), evaluates legal grouped attacks and reinforces the frontier.
+- **Easy · Daydreamer:** thinks roughly every 18 match seconds (9 real seconds at default), picks less efficient targets and sometimes attacks with insufficient force.
+- **Medium · Schemer:** thinks roughly every 8 match seconds (4 real seconds at default), favours affordable captures and brings rear garrisons toward contested frontiers.
+- **Hard · Mastermind:** thinks roughly every 3.5 match seconds (1.75 real seconds at default), evaluates legal grouped attacks and reinforces the frontier.
 
 Decision times vary by ±20%. Each move has a visible intent before commitment, and the host revalidates the move when that intent commits. Medium/hard CPUs can chip away at a full enemy frontier rather than waiting indefinitely for a guaranteed capture. Current CPUs do not use scatter or redirection; their difficulty comes from target selection, coordination and reaction time.
 
@@ -193,7 +191,7 @@ Simulation and visual swarm counts are deliberately bounded. Up to 160 committed
 | Faster | 8× | 4× |
 | Maximum | 10× | 5× |
 
-The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.03 checkpoints retain their locked speed. All connected devices must use v0.03.
+The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.04 checkpoints retain their locked speed. All connected devices must use v0.04. Existing v0.03 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
 
 The moon button or G during play toggles the visual style on this device. Style preferences never enter the shared lobby settings or campaign checkpoint.
 

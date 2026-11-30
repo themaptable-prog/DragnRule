@@ -1,27 +1,31 @@
-# Drag’nRule v0.03 — validation record
+# Drag’nRule v0.04 — validation record
 
 ## Passed
 
-- **37 engine scenarios.** Previous combat, route, exact casualty, troop conservation, saves, swarm distribution and XP checks remain covered. New coverage includes connected frontier progression, exactly one global finale, zero-defence neutrals, speed locking and all six speed values, perk-free single rounds and global ferry access, best-of-three wins and multiplayer tie-breaking, equal-budget preparation, visible/cancellable CPU intents, one-for-one small-army drawing, bounded heavy-army grouping, and all extra starting footholds on the tiny continent.
-- **Campaign structure probes.** Completed campaign progression for 1, 2, 4 and 8 rulers on both Bumblemain and Pip. Checkpoints remained valid throughout, and every campaign had exactly one Tier 3 round. Winners were advanced directly; these tests validate structure rather than live balance or duration. Results are included in `tests/campaign-results.json`.
-- **Interface and native canvas.** Setup defaults, speed and mode controls, legal drag target inspection, hover targeting, pointer release, reinforcement, individual mark counts, pause/resume, shopping, repeated frontier rounds, tier promotion and saved-game resume. Soft and gothic rendering execute against a native canvas. The legal-target/source/hover rendering was inspected visually.
-- **Public mode flows.** Single-round and best-of-three modes were started through setup, defaulted to no perks, retained the selected speed, and reached their correct completed screens.
-- **Local presentation.** Both visual styles remain independent between simulated clients and survive shared snapshots. Committed movement has no heading arrow.
-- **Multiplayer adapter.** Two simulated transports verify host authority, seat ownership, acknowledgements, duplicate suppression, shared pause, checkpoint validation and multi-seat devices. The actual PlayLink panel initialises in the DOM harness.
-- **Standalone edition.** Embedded scripts and assets start a playable battlefield without external runtime files.
-- JavaScript syntax checks and ZIP integrity verification.
+- **44 engine scenarios.** Retains coverage for combat, exact casualties, routes, troop conservation, campaign progression, saves, speed locking, swarm grouping and starting perks. New checks cover frozen pre-match review, readiness gating, readiness/XP-ledger persistence, once-only series grants, CPU-earned upgrades, useful fast-series perk choices, threatened-territory reinforcement, avoiding duplicate committed attacks and evacuation from an overwhelmed foothold.
+- **Three perk layouts with actual levels.** DOM tests populate different players with Level I, II and III perks, cycle by clicking the summary body and screen backdrop, verify owner/player/table layouts, check empty cells, and confirm zero-width vertical table borders. Layout changes never advance simulation time or start a match.
+- **Pre-match flow.** Summary appears before initial and subsequent rounds. Local shared-device seats start together. A simulated guest marks its seats ready, the host starts only after required readiness, and a guest cannot start the shared simulation. Single-round and series setup flows finish through the review gate correctly.
+- **Series progression.** Normal activity XP and intermission grants are available to humans and CPUs. Shopping changes the next match’s perk summary. Reopening/restoring the same intermission does not award its grant twice. Single rounds remain perk-free by default.
+- **Celebration dismissal.** Pointer movement immediately ends streamers/confetti. Screen clicks clear particles, including clicks on Next; the same click still performs its intended action. The victory result stays available after dismissal.
+- **Interface/native canvas.** Actual app and PlayLink panel initialise in a DOM harness. Existing drag feedback, individual-unit rendering, both local visual styles, pause, shop, progression and resume checks pass. Canvas drawing executes against a native renderer.
+- **Multiplayer adapter.** Two simulated transports verify host authority, readiness, seat permissions, command acknowledgements, duplicate protection, shared pause, snapshots and handoff checkpoint validation.
+- **Campaign structure.** Directly advanced winners complete the campaign for 1/2/4/8 players on Bumblemain and Pip; every campaign has one global finale. These are structural checks, not measured play durations.
+- **CPU stress checks.** Medium and hard CPU pairs run through 2,000 match seconds at maximum speed with valid nonnegative integer troop counts. They made 25 and 33 captures respectively in those bounded runs; no match-duration or universal win-rate claim is inferred.
+- **Standalone edition.** All scripts/images embedded, pre-match summary loads, Start match enters play without external runtime files.
+- JavaScript syntax checks and ZIP integrity validation.
 
 ## Remaining device checks
 
-Real WebRTC pairing, camera scanning, actual fullscreen permissions, touch/browser layout and completed live host handoff remain unverified. The adaptive rendering budget is a timing heuristic; physical device performance and visual polish still benefit from playtesting. No complete live CPU campaign duration or balance claim is made.
+Physical WebRTC pairing, camera scanning, browser fullscreen permissions, real touchscreen/layout polish and completed live host handoff remain unverified. DOM/native-canvas checks and simulated transports do not replace device playtests. CPU balance is still best assessed through play.
 
 ## Reproduce
 
-No packages are required to play. Optional tests use Node.js 24:
+No dependencies are needed to play. Optional development checks use Node.js 24:
 
 ```sh
 node tests/engine.test.cjs
 npm install
 npm run test:ui
+npm run test:campaign
 npm run test:standalone
 ```
