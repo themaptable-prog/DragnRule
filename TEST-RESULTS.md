@@ -1,11 +1,11 @@
-# Drag’nRule v0.05 validation
+# Drag’nRule v0.06 validation
 
-- Engine: 46 scenarios pass. Includes totem/colour save restoration, invalid style rejection and old v0.04 checkpoints, alongside combat conservation, CPU tactics, XP, progression and readiness.
-- Interface: passes with native canvas rendering and no recorded errors. Exercises all six character choices, local light/dark equivalents, colour selection, persisted setup, non-activating borders, central drag/drop, three perk layouts and natural confetti expiry after emission stops.
-- Multiplayer adapter: two simulated transports pass acknowledgements, duplicate protection, seat permissions and shared-device seats; the shared character ID remains identical when the guest switches its local display theme.
-- Campaign structure checks: pass, retaining the existing tier progression.
-- Standalone HTML: passes; all three scripts, stylesheet and both splash illustrations are embedded and a match starts successfully.
-- Render audit: inspected native-canvas contact sheet of all 12 sunny/gothic totem appearances and the clipped drag ribbon. Larger unit shapes use the same renderer at 2× scale.
-- Browser layout/touch and physical-device WebRTC were not verified in this update. The available native preview launcher did not open a window. No deployment or repository push was performed.
+- Engine regression suite: 46 scenarios pass, covering exact unit losses, swarms, CPU tactics, XP, progression, save compatibility and readiness.
+- Interface and native canvas checks: pass with no recorded errors. Includes prior summary layouts, totems, themes and natural celebration drain.
+- New actual-input checks: wheel zoom reaches a central target of half the polygon area, zooming out restores whole-region selection, preferences persist locally, owned-edge presses select without panning, empty-space dragging pans, and pulling a drag back home cancels.
+- A straight four-region corridor checks one-border and three-border reach snapping against the real movement engine. Previewed target equals committed target. Backward snapping is rejected. Losing the source before release prevents a command.
+- Two simulated multiplayer transports: pass seat ownership, acknowledgements, duplicate protection, shared-device seats and visual identity sync. Aiming preferences are not part of shared game settings.
+- Campaign structure checks and standalone HTML startup checks pass.
+- Physical touch-device ergonomics and WebRTC on separate real devices are not verified in this update. No repository push or deployment was performed.
 
-The production PlayLink module is unchanged. Source HTML requests runtime JS/CSS through versioned URLs. Every participating device must load the same release.
+Runtime assets request v0.06. The original PlayLink module and both splash illustrations are retained unchanged.

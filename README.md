@@ -1,22 +1,22 @@
-# Drag’nRule v0.05
+# Drag’nRule v0.06
 
 A standalone, cartoon territory strategy game for 1–8 rulers. Includes local play, shared-device seats, three CPU levels and a PlayLink multiplayer adapter.
 
-## What changed in v0.05
+## What changed in v0.06
 
-- Hovering or clicking stops **new** streamers and confetti. Existing pieces continue falling, fading and expiring naturally. The click still activates the control underneath.
-- A new comic gothic splash/hero illustration follows this device’s local visual style. The original sunny illustration remains available.
-- Marching units and their boats/accessories render at twice their former size. Swarm spacing increases with them; region character markers are about 13% smaller.
-- Each ruler has a colour picker and a clickable character preview in Rulers setup. Click to cycle six paired styles: Little ruler / Little count, Crown club / Thorn throne, Sprout scout / Midnight sprout, Star wizard / Moon wizard, Trail buddy / Crypt keeper, Kitty captain / Bat kitty. Each palette colours the characters. All styles have a light and dark counterpart. The chosen identity is saved and shared; the display theme stays local to each device.
-- Drag previews are broad curved ribbons with a soft wobble. They are clipped to the source and reachable territories, and valid destinations have centre-area aim guides. There is still no arrow after committing an order.
-- Selection, source grouping, tap actions and drops activate within a territory’s central area rather than at its border. Entering a destination’s centre expands it; leaving relaxes it; committing snaps it back.
-- Runtime assets use release-version URLs, avoiding stale scripts/styles when the new index is loaded. Upload the whole release folder, including both splash images. All connected devices should run v0.05.
+- **Adaptive selection:** aiming depends on each territory’s size on screen, so the controls behave consistently across tiers and zoom levels. Under the default setting, territories whose shorter bounding dimension is 64 CSS pixels or less use their entire polygon. Between 64 and 144 pixels this smoothly narrows; at 144 pixels or more the target covers the central half of the polygon’s area.
+- **Local preferences:** Settings → Territory aiming offers balanced, generous, precise, or always-whole-region aiming. Generous keeps the full area up to 88 px and reaches the central half at 180 px; precise uses 44 / 112 px. These are device preferences and never alter shared match rules.
+- **Owned territory grabs:** pressing anywhere inside an owned active-player territory selects it, even at high zoom. It cannot start a one-finger/mouse pan. Grouping other sources still uses the adaptive targets and excludes empty garrisons. Pan from ocean/inactive land, or pinch with two fingers.
+- **Overextended drag assistance:** dragging past the movement limit previews the closest legal destination in the aimed direction. Release uses the same resolver, rechecking the actual reach, current source ownership, unit availability and grouping limits. The preview and ribbon end at that legal destination. It does not grant extra reach or sailing. Returning to the source, pressing Escape or cancelling the pointer cancels the move. With no legal destination in that direction, nothing is sent.
+- **Versioned runtime assets:** HTML, CSS and JS now request v0.06. Existing v0.01–v0.05 saves remain accepted. All connected devices should load the same release.
 
-v0.04 CPU improvements, campaign/series XP and the three pre-match summary layouts remain included. Existing v0.01–v0.04 saves remain accepted; old rulers use the original totem until a new setup choice is made.
+The larger swarms, six paired totem styles, local gothic artwork, natural confetti drain, CPU improvements, series XP and three pre-match layouts from earlier releases remain included.
+
+The proposed alternative layouts, visual atlas picker and custom battlefield editor have **not** been implemented in this release.
 
 ## Play immediately
 
-**The simplest option:** open `Drag-nRule-v0.05.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
+**The simplest option:** open `Drag-nRule-v0.06.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
 
 **If using this extracted folder:** open `index.html`. Keep the other files and `assets` folder beside it.
 
@@ -195,7 +195,7 @@ Simulation and visual swarm counts are deliberately bounded. Up to 160 committed
 | Faster | 8× | 4× |
 | Maximum | 10× | 5× |
 
-The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.05 checkpoints retain their locked speed. All connected devices must use v0.05. Existing v0.03 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
+The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.06 checkpoints retain their locked speed. All connected devices must use v0.06. Existing v0.03 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
 
 The moon button or G during play toggles the visual style on this device. Style preferences never enter the shared lobby settings or campaign checkpoint.
 

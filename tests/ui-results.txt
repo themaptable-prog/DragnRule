@@ -9,8 +9,9 @@
   "duplicateProtection": true,
   "seatPermissions": true,
   "sharedDeviceSeats": true,
-  "handoffBytes": 7212,
+  "handoffBytes": 7229,
   "errors": []
 }
 Single-round and best-of-three public setup: PASS
 Three nonempty perk layouts and unobstructed click dismissal: PASS
+Adaptive zoom selection, local aiming preferences, owned-region grab, legal drag snapping, cancellation and blank-space panning: PASS
