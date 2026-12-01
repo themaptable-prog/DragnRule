@@ -1,22 +1,25 @@
-# Drag’nRule v0.06
+# Drag’nRule v0.07
 
 A standalone, cartoon territory strategy game for 1–8 rulers. Includes local play, shared-device seats, three CPU levels and a PlayLink multiplayer adapter.
 
-## What changed in v0.06
+## What changed in v0.07
 
-- **Adaptive selection:** aiming depends on each territory’s size on screen, so the controls behave consistently across tiers and zoom levels. Under the default setting, territories whose shorter bounding dimension is 64 CSS pixels or less use their entire polygon. Between 64 and 144 pixels this smoothly narrows; at 144 pixels or more the target covers the central half of the polygon’s area.
-- **Local preferences:** Settings → Territory aiming offers balanced, generous, precise, or always-whole-region aiming. Generous keeps the full area up to 88 px and reaches the central half at 180 px; precise uses 44 / 112 px. These are device preferences and never alter shared match rules.
-- **Owned territory grabs:** pressing anywhere inside an owned active-player territory selects it, even at high zoom. It cannot start a one-finger/mouse pan. Grouping other sources still uses the adaptive targets and excludes empty garrisons. Pan from ocean/inactive land, or pinch with two fingers.
-- **Overextended drag assistance:** dragging past the movement limit previews the closest legal destination in the aimed direction. Release uses the same resolver, rechecking the actual reach, current source ownership, unit availability and grouping limits. The preview and ribbon end at that legal destination. It does not grant extra reach or sailing. Returning to the source, pressing Escape or cancelling the pointer cancels the move. With no legal destination in that direction, nothing is sent.
-- **Versioned runtime assets:** HTML, CSS and JS now request v0.06. Existing v0.01–v0.05 saves remain accepted. All connected devices should load the same release.
+- **Six battlefield presets:** Broad frontier, Narrow corridor, Ring, Hub and spokes, Archipelago, Uneven footholds. Presets select real regions of the predetermined world. The corridor has no shortcuts; rings contain a closed loop; hub layouts have branching approaches. Uneven footholds deliberately change starting access while retaining equal base troop pools. Preset sizes depend on the available topology; if a shape cannot fit the selected area, choose another realm or tier.
+- **Interactive atlas:** World & colour now lets you select continents, realms, districts and patches. Click once to select; double-click/double-tap or use Explore to drill in. Zoom out returns to the parent. The + / − buttons and wheel adjust visual zoom. Fit battlefield frames the complete selected map, with surrounding geography visible. Region buttons provide a keyboard-accessible alternative to canvas selection.
+- **Custom battlefields:** Build a custom battlefield, choose one tier, click territories to toggle inclusion, or include the territories visible in the current view. The selected set is gold. Maps use 8–160 unique real region IDs. Presets/custom maps apply to single rounds or best-of-three; applying one from campaign setup explicitly changes the mode to Single round. Campaign origin selection is separate and keeps the campaign's geographic progression.
+- **Map validation:** wrong world versions, malformed IDs, duplicate IDs, mixed tiers, insufficient starts and unplayable disconnected land areas are rejected. Patch/district maps require land connectivity. Disconnected realm maps require complete coastal sea routes; single rounds/series supply their existing slow ferry access. A custom map uses exactly its selected territories rather than the automatic battlefield minimum setting.
+- **Save and share:** save up to 30 named maps on this device; load a saved map; export/import a JSON map file; or copy/paste a map code. Imported maps are previews until Use this battlefield is pressed. Shared maps reproduce the same regions and geometry. Guests may browse the atlas but only the setup manager changes the shared battlefield.
+- **Starting-position preview:** shows each ruler's exact starting territory count and troop total, neighbouring access, distance to the nearest rival and a simple frontier-access warning. The atlas preview uses the base build before shopping. The pre-match summary shows the actual purchased build. This is an access comparison, not a guarantee of a balanced match.
+- **Starting troop conservation:** extra starting-territory perks split one starting troop allowance rather than multiplying it. At Tier 1, 10 units across three territories means 4 / 3 / 3, before production. Early birds still increases that total allowance as intended. Integer remainders stay conserved at every tier and capacity scale.
+- **Fixed extra footholds:** completed campaign ownership is recorded in the atlas, but is not copied into a new battlefield as free owned territory. Each contender receives exactly one plus their purchased starting-territory levels. Pre-v0.07 saves paused at the pre-match briefing repair inherited starts; already running battles retain their legitimate conquests.
+- **Shorter campaign:** new main-continent campaigns use seven patch rounds, seven district rounds and one global finale, for 15 rounds. Small continents shorten the district chapter. Existing saved campaigns retain their prior chapter plan. Perks and XP still carry between rounds.
+- **Gameplay readability:** aiming shows an exact selected-force total beside the resolved destination. Territory names appear when zoom provides sufficient space and avoid overlapping labels.
 
-The larger swarms, six paired totem styles, local gothic artwork, natural confetti drain, CPU improvements, series XP and three pre-match layouts from earlier releases remain included.
-
-The proposed alternative layouts, visual atlas picker and custom battlefield editor have **not** been implemented in this release.
+The alternate interface layouts and arrival-time estimates were not selected and have not been added. Previous themes, gothic artwork, totems, swarm sizes, adaptive aiming, CPU improvements, series XP and perk-summary layouts remain included.
 
 ## Play immediately
 
-**The simplest option:** open `Drag-nRule-v0.06.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
+**The simplest option:** open `Drag-nRule-v0.07.html` in a modern browser. This single file contains the whole game, splash artwork, fallback logo and PlayLink. No installation is required for solo or same-device games.
 
 **If using this extracted folder:** open `index.html`. Keep the other files and `assets` folder beside it.
 
@@ -35,7 +38,7 @@ Only **Sharing is caring** divides a force. Ordinary moves do not split a combin
 ## Put it on GitHub Pages
 
 1. Open the repository you want to use for Drag’nRule.
-2. Upload the **contents** of this folder so `index.html`, `app.js`, `engine.js`, `style.css`, `playlink.js` and `assets/` are together at the published location. You do not need `tests/` or `package.json` to run the game.
+2. Upload the **contents** of this folder so `index.html`, `app.js`, `engine.js`, `maps.js`, `atlas.js`, `style.css`, `playlink.js` and `assets/` are together at the published location. You do not need `tests/` or `package.json` to run the game.
 3. In repository **Settings → Pages**, choose **Deploy from a branch**.
 4. Choose the branch containing the files, choose the folder containing `index.html`, then save.
 5. Open the website address GitHub shows when the deployment finishes. Send that same address to each device.
@@ -84,30 +87,22 @@ The world has 62 realms. Each realm contains 32 districts; each district contain
 
 This table uses the new default speed. At minimum speed the rates are halved; at maximum they are five times these rates. The optional capacity/production rule scales the whole table by ½, 1 or 2. Capacity and production perks then act independently.
 
-A campaign has geographical progress rather than a fixed round count:
+New campaigns use a bounded geographical chapter plan:
 
-1. **Tier 1 — patch frontier:** the home frontier contains 16 connected districts inside the chosen starting realm. Rounds clear connected groups of those districts using their patches.
-2. **Tier 2 — district conquest:** the campaign opens a nearby connected cluster of realms on the same continent. Its size scales with player count and the configured battlefield minimum, aiming for a shorter district chapter. Smaller starting continents naturally make shorter campaigns.
-3. **Tier 3 — one global finale:** all 62 realms become the final battlefield. Capture the entire world to finish.
+1. **Tier 1:** seven patch battles clear connected areas of the home district frontier.
+2. **Tier 2:** up to seven district battles cover a nearby realm cluster. Tiny continents naturally have fewer district rounds.
+3. **Tier 3:** one final battle across all 62 realms.
 
-Completed territories keep their recorded owner. Fully resolved child sets promote to parent ownership; when different players won children, the parent uses the majority, with the latest winner breaking a tie. The atlas shows completed district ownership and the current battle area.
+The planned stages cover the chosen scope. Previously visited connector territories may reappear so that each battlefield stays connected and accommodates additional-start perks. Their recorded ownership stays on the campaign atlas; current battle footholds are freshly seeded and limited to each ruler's purchased allowance. Fully resolved child sets promote to a parent owner, with the majority determining ownership and the latest winner breaking ties. XP and perks carry forward, while troops reset to the next round's total allowance. The global finale has permanent elimination.
 
-The next local battle picks a connected component of fresh frontier territory. Small leftovers are combined where possible, and nearby completed tiles can provide the minimum battlefield area. This bounds ordinary battlefield size instead of pulling an entire continent into a late district round.
-
-After each campaign round, XP and perks carry into sequential shopping. Troops reset to the next battlefield’s starting allowance. Returning rulers receive footholds; if the immediate battlefield has no unused foothold, one is contested from the surrounding recorded territory. Starting-territory perks reserve additional nearby footholds, and battlefields grow when necessary to fit them. The global finale has permanent elimination.
-
-At default region rules, with no extra-start perks, structural progression checks produced:
-
-| Players | Starting area | Patch rounds | District rounds | Global finale | Total |
+| Players | Starting area | Patch rounds | District rounds | Finale | Total |
 |---|---|---:|---:|---:|---:|
-| 1 | Bumblemain | 16 | 15 | 1 | 32 |
-| 2 | Bumblemain | 8 | 15 | 1 | 24 |
-| 4 | Bumblemain | 8 | 15 | 1 | 24 |
-| 8 | Bumblemain | 5 | 16 | 1 | 22 |
-| 2 | Pip | 9 | 2 | 1 | 12 |
-| 8 | Pip | 6 | 1 | 1 | 8 |
+| 1 / 2 / 4 / 8 | Bumblemain | 7 | 7 | 1 | 15 |
+| 1 | Pip | 7 | 4 | 1 | 12 |
+| 2 | Pip | 7 | 2 | 1 | 10 |
+| 4 / 8 | Pip | 7 | 1 | 1 | 9 |
 
-These checks advance round winners directly to validate progression. They are not measured CPU-play completion times. Perks, player count, starting geography and custom minimums can change the round count. The shorter campaign favours choosing a build rather than completing all 33 perk purchases.
+These are structural progression checks, not measured CPU-play durations. Starting at a higher tier skips earlier chapters. Existing saves keep their recorded chapter plan.
 
 **Single round** ends after one battlefield at the selected starting tier. **Best of three** ends when a ruler wins twice. With three or more rulers, a three-round tie gets one deciding round among the tied leaders; nonleaders spectate that decider. Both modes start without perks by default; best-of-three then earns XP and offers shopping between its rounds. Optional budgets of 300 / 600 / 1,200 XP are equal for every ruler, spent before round one, and builds can grow through earned series XP between rounds. Neither mode writes campaign conquest ownership; only the series earns ongoing XP.
 
@@ -144,7 +139,7 @@ All eleven perks have three purchasable levels, with each level costing the list
 | Happy feet | 65 | Land speed +15 / 30 / 45% |
 | Second thoughts | 95 | Redirect every 60 / 30 / 10 match seconds; the UI countdown shows real seconds |
 | Sharing is caring | 90 | All neighbours / chosen neighbours / chosen reachable destinations |
-| Bring a neighbour | 120 | 1 / 2 / 3 extra adjacent starting territories |
+| Bring a neighbour | 120 | 1 / 2 / 3 extra nearby starting territories, sharing the same total troop allowance |
 | Whatever floats | 90 | Sailing at 45 / 70 / 100% of current land speed |
 | Many little hands | 110 | Up to 1 / 2 / 3 extra combat slots from distinct sources |
 | Early birds | 60 | Starting allowance +20 / 40 / 60% |
@@ -176,7 +171,7 @@ Sound is generated locally, with no audio download. Reduced motion removes scree
 
 ## Validation and limits
 
-`TEST-RESULTS.md` records checks completed for this build. Engine tests exercise the actual combat, movement, campaign and save logic. Interface tests exercise the real app and real PlayLink panel creation using a DOM harness, then check the multiplayer adapter using two simulated transports. Native canvas rendering is also exercised.
+`TEST-RESULTS.md` records checks completed for this build. Engine and map tests exercise the actual combat, movement, campaign, starting allowances, map geometry and save logic. Interface tests exercise the real app and real PlayLink panel creation using a DOM harness, then check the multiplayer adapter using two simulated transports. Native canvas rendering is also exercised.
 
 **Live WebRTC connections across physical devices, camera scanning, and end-to-end host handoff were not verified in this build environment.** Direct QR and PeerJS behaviour still depends on browser permissions and network reachability. Real-browser visual/layout and touch-device checks are also still needed; the available cloud browser could not reach the local test server.
 
@@ -195,7 +190,7 @@ Simulation and visual swarm counts are deliberately bounded. Up to 160 committed
 | Faster | 8× | 4× |
 | Maximum | 10× | 5× |
 
-The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.06 checkpoints retain their locked speed. All connected devices must use v0.06. Existing v0.03 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
+The speed setting is copied into a non-writable engine property and retained in snapshots, saves and handoff checkpoints. Starting another campaign or series allows a different speed. Older saves gain the new frontier plan. v0.02 saves retain the previous minimum pace; v0.01 banked XP and travelling speeds are scaled once to that baseline as in v0.02. Newly saved v0.07 checkpoints retain their locked speed. All connected devices must use v0.07. Existing v0.01–v0.06 saves are accepted; an already running saved round resumes without inserting a mid-battle summary. Later rounds use the new review gate and series progression.
 
 The moon button or G during play toggles the visual style on this device. Style preferences never enter the shared lobby settings or campaign checkpoint.
 
@@ -203,6 +198,7 @@ No npm packages are needed to **play**. To run the optional tests, use Node.js 2
 
 ```sh
 node tests/engine.test.cjs
+node tests/maps.test.cjs
 npm install
 npm run test:ui
 ```

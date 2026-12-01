@@ -3,88 +3,88 @@
     "players": 1,
     "origin": "c0r0d0",
     "rounds": {
-      "1": 16,
-      "2": 15,
+      "1": 7,
+      "2": 7,
       "3": 1
     },
-    "total": 32,
+    "total": 15,
     "maxBoard": 62
   },
   {
     "players": 1,
     "origin": "c7r0d0",
     "rounds": {
-      "1": 16,
+      "1": 7,
       "2": 4,
-      "3": 1
-    },
-    "total": 21,
-    "maxBoard": 62
-  },
-  {
-    "players": 2,
-    "origin": "c0r0d0",
-    "rounds": {
-      "1": 8,
-      "2": 15,
-      "3": 1
-    },
-    "total": 24,
-    "maxBoard": 62
-  },
-  {
-    "players": 2,
-    "origin": "c7r0d0",
-    "rounds": {
-      "1": 9,
-      "2": 2,
       "3": 1
     },
     "total": 12,
     "maxBoard": 62
   },
   {
+    "players": 2,
+    "origin": "c0r0d0",
+    "rounds": {
+      "1": 7,
+      "2": 7,
+      "3": 1
+    },
+    "total": 15,
+    "maxBoard": 62
+  },
+  {
+    "players": 2,
+    "origin": "c7r0d0",
+    "rounds": {
+      "1": 7,
+      "2": 2,
+      "3": 1
+    },
+    "total": 10,
+    "maxBoard": 62
+  },
+  {
     "players": 4,
     "origin": "c0r0d0",
     "rounds": {
-      "1": 8,
-      "2": 15,
+      "1": 7,
+      "2": 7,
       "3": 1
     },
-    "total": 24,
+    "total": 15,
     "maxBoard": 62
   },
   {
     "players": 4,
     "origin": "c7r0d0",
     "rounds": {
-      "1": 9,
+      "1": 7,
       "2": 1,
       "3": 1
     },
-    "total": 11,
+    "total": 9,
     "maxBoard": 62
   },
   {
     "players": 8,
     "origin": "c0r0d0",
     "rounds": {
-      "1": 5,
-      "2": 16,
+      "1": 7,
+      "2": 7,
       "3": 1
     },
-    "total": 22,
-    "maxBoard": 62
+    "total": 15,
+    "maxBoard": 80
   },
   {
     "players": 8,
     "origin": "c7r0d0",
     "rounds": {
-      "1": 6,
+      "1": 7,
       "2": 1,
       "3": 1
     },
-    "total": 8,
-    "maxBoard": 62
+    "total": 9,
+    "maxBoard": 80
   }
 ]

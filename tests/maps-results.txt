@@ -1,0 +1,115 @@
+PASS Tier 1, scale 0.5, 0 extra starts conserve a fixed allowance
+PASS Tier 1, scale 0.5, 1 extra starts conserve a fixed allowance
+PASS Tier 1, scale 0.5, 2 extra starts conserve a fixed allowance
+PASS Tier 1, scale 0.5, 3 extra starts conserve a fixed allowance
+PASS Tier 1, scale 1, 0 extra starts conserve a fixed allowance
+PASS Tier 1, scale 1, 1 extra starts conserve a fixed allowance
+PASS Tier 1, scale 1, 2 extra starts conserve a fixed allowance
+PASS Tier 1, scale 1, 3 extra starts conserve a fixed allowance
+PASS Tier 1, scale 2, 0 extra starts conserve a fixed allowance
+PASS Tier 1, scale 2, 1 extra starts conserve a fixed allowance
+PASS Tier 1, scale 2, 2 extra starts conserve a fixed allowance
+PASS Tier 1, scale 2, 3 extra starts conserve a fixed allowance
+PASS Tier 2, scale 0.5, 0 extra starts conserve a fixed allowance
+PASS Tier 2, scale 0.5, 1 extra starts conserve a fixed allowance
+PASS Tier 2, scale 0.5, 2 extra starts conserve a fixed allowance
+PASS Tier 2, scale 0.5, 3 extra starts conserve a fixed allowance
+PASS Tier 2, scale 1, 0 extra starts conserve a fixed allowance
+PASS Tier 2, scale 1, 1 extra starts conserve a fixed allowance
+PASS Tier 2, scale 1, 2 extra starts conserve a fixed allowance
+PASS Tier 2, scale 1, 3 extra starts conserve a fixed allowance
+PASS Tier 2, scale 2, 0 extra starts conserve a fixed allowance
+PASS Tier 2, scale 2, 1 extra starts conserve a fixed allowance
+PASS Tier 2, scale 2, 2 extra starts conserve a fixed allowance
+PASS Tier 2, scale 2, 3 extra starts conserve a fixed allowance
+PASS Tier 3, scale 0.5, 0 extra starts conserve a fixed allowance
+PASS Tier 3, scale 0.5, 1 extra starts conserve a fixed allowance
+PASS Tier 3, scale 0.5, 2 extra starts conserve a fixed allowance
+PASS Tier 3, scale 0.5, 3 extra starts conserve a fixed allowance
+PASS Tier 3, scale 1, 0 extra starts conserve a fixed allowance
+PASS Tier 3, scale 1, 1 extra starts conserve a fixed allowance
+PASS Tier 3, scale 1, 2 extra starts conserve a fixed allowance
+PASS Tier 3, scale 1, 3 extra starts conserve a fixed allowance
+PASS Tier 3, scale 2, 0 extra starts conserve a fixed allowance
+PASS Tier 3, scale 2, 1 extra starts conserve a fixed allowance
+PASS Tier 3, scale 2, 2 extra starts conserve a fixed allowance
+PASS Tier 3, scale 2, 3 extra starts conserve a fixed allowance
+PASS Completed and promoted ownership never creates unearned starting footholds
+PASS Briefing saves from v0.06 repair inherited footholds without changing active battles
+PASS broad preset is deterministic, valid and launches the selected world IDs
+PASS corridor preset is deterministic, valid and launches the selected world IDs
+PASS ring preset is deterministic, valid and launches the selected world IDs
+PASS hub preset is deterministic, valid and launches the selected world IDs
+PASS archipelago preset is deterministic, valid and launches the selected world IDs
+PASS uneven preset is deterministic, valid and launches the selected world IDs
+PASS Corridor topology has no shortcuts
+PASS Ring topology has a complete cycle and a surrounding hole
+PASS Hub topology has a branching junction
+PASS Archipelago consists of multiple land groups connected by real sea routes
+PASS Uneven starts change access without inventing troops or extra footholds
+PASS Map validation rejects missing world IDs, duplicates, mixed tiers and incompatible worlds
+PASS Disconnected patch maps and undersized starting areas are rejected
+PASS Disconnected realm sets without a complete coastal route are rejected
+PASS Portable map JSON reproduces exact geometry and starting positions
+PASS Custom-map starts purchases cannot exceed the available map slots
+PASS Default main-continent campaigns are seven patch + seven district + one finale
+{
+  "tests": 55,
+  "passed": [
+    "Tier 1, scale 0.5, 0 extra starts conserve a fixed allowance",
+    "Tier 1, scale 0.5, 1 extra starts conserve a fixed allowance",
+    "Tier 1, scale 0.5, 2 extra starts conserve a fixed allowance",
+    "Tier 1, scale 0.5, 3 extra starts conserve a fixed allowance",
+    "Tier 1, scale 1, 0 extra starts conserve a fixed allowance",
+    "Tier 1, scale 1, 1 extra starts conserve a fixed allowance",
+    "Tier 1, scale 1, 2 extra starts conserve a fixed allowance",
+    "Tier 1, scale 1, 3 extra starts conserve a fixed allowance",
+    "Tier 1, scale 2, 0 extra starts conserve a fixed allowance",
+    "Tier 1, scale 2, 1 extra starts conserve a fixed allowance",
+    "Tier 1, scale 2, 2 extra starts conserve a fixed allowance",
+    "Tier 1, scale 2, 3 extra starts conserve a fixed allowance",
+    "Tier 2, scale 0.5, 0 extra starts conserve a fixed allowance",
+    "Tier 2, scale 0.5, 1 extra starts conserve a fixed allowance",
+    "Tier 2, scale 0.5, 2 extra starts conserve a fixed allowance",
+    "Tier 2, scale 0.5, 3 extra starts conserve a fixed allowance",
+    "Tier 2, scale 1, 0 extra starts conserve a fixed allowance",
+    "Tier 2, scale 1, 1 extra starts conserve a fixed allowance",
+    "Tier 2, scale 1, 2 extra starts conserve a fixed allowance",
+    "Tier 2, scale 1, 3 extra starts conserve a fixed allowance",
+    "Tier 2, scale 2, 0 extra starts conserve a fixed allowance",
+    "Tier 2, scale 2, 1 extra starts conserve a fixed allowance",
+    "Tier 2, scale 2, 2 extra starts conserve a fixed allowance",
+    "Tier 2, scale 2, 3 extra starts conserve a fixed allowance",
+    "Tier 3, scale 0.5, 0 extra starts conserve a fixed allowance",
+    "Tier 3, scale 0.5, 1 extra starts conserve a fixed allowance",
+    "Tier 3, scale 0.5, 2 extra starts conserve a fixed allowance",
+    "Tier 3, scale 0.5, 3 extra starts conserve a fixed allowance",
+    "Tier 3, scale 1, 0 extra starts conserve a fixed allowance",
+    "Tier 3, scale 1, 1 extra starts conserve a fixed allowance",
+    "Tier 3, scale 1, 2 extra starts conserve a fixed allowance",
+    "Tier 3, scale 1, 3 extra starts conserve a fixed allowance",
+    "Tier 3, scale 2, 0 extra starts conserve a fixed allowance",
+    "Tier 3, scale 2, 1 extra starts conserve a fixed allowance",
+    "Tier 3, scale 2, 2 extra starts conserve a fixed allowance",
+    "Tier 3, scale 2, 3 extra starts conserve a fixed allowance",
+    "Completed and promoted ownership never creates unearned starting footholds",
+    "Briefing saves from v0.06 repair inherited footholds without changing active battles",
+    "broad preset is deterministic, valid and launches the selected world IDs",
+    "corridor preset is deterministic, valid and launches the selected world IDs",
+    "ring preset is deterministic, valid and launches the selected world IDs",
+    "hub preset is deterministic, valid and launches the selected world IDs",
+    "archipelago preset is deterministic, valid and launches the selected world IDs",
+    "uneven preset is deterministic, valid and launches the selected world IDs",
+    "Corridor topology has no shortcuts",
+    "Ring topology has a complete cycle and a surrounding hole",
+    "Hub topology has a branching junction",
+    "Archipelago consists of multiple land groups connected by real sea routes",
+    "Uneven starts change access without inventing troops or extra footholds",
+    "Map validation rejects missing world IDs, duplicates, mixed tiers and incompatible worlds",
+    "Disconnected patch maps and undersized starting areas are rejected",
+    "Disconnected realm sets without a complete coastal route are rejected",
+    "Portable map JSON reproduces exact geometry and starting positions",
+    "Custom-map starts purchases cannot exceed the available map slots",
+    "Default main-continent campaigns are seven patch + seven district + one finale"
+  ]
+}

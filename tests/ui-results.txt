@@ -9,9 +9,11 @@
   "duplicateProtection": true,
   "seatPermissions": true,
   "sharedDeviceSeats": true,
-  "handoffBytes": 7229,
+  "handoffBytes": 6604,
   "errors": []
 }
 Single-round and best-of-three public setup: PASS
 Three nonempty perk layouts and unobstructed click dismissal: PASS
 Adaptive zoom selection, local aiming preferences, owned-region grab, legal drag snapping, cancellation and blank-space panning: PASS
+Atlas hierarchy, six preset setup flows, editor toggles, validation, local saves, map export/copy/paste and guest read-only controls: PASS
+Canvas atlas selection, custom-map multiplayer sync/handoff and imported map files: PASS

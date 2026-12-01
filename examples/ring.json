@@ -1,0 +1,21 @@
+{
+  "format": "dragnrule-map",
+  "version": 1,
+  "world": "wobble-1",
+  "name": "Ring",
+  "tier": 1,
+  "layout": "ring",
+  "regions": [
+    "c0r0d0p0",
+    "c0r0d0p4",
+    "c0r0d0p8",
+    "c0r0d12p5",
+    "c0r0d12p7",
+    "c0r0d23p2",
+    "c0r0d23p3",
+    "c0r0d23p9",
+    "c0r0d24p3",
+    "c0r0d24p4",
+    "c0r0d24p6"
+  ]
+}

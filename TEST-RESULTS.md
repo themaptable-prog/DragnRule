@@ -1,11 +1,13 @@
-# Drag’nRule v0.06 validation
+# Drag’nRule v0.07 verification
 
-- Engine regression suite: 46 scenarios pass, covering exact unit losses, swarms, CPU tactics, XP, progression, save compatibility and readiness.
-- Interface and native canvas checks: pass with no recorded errors. Includes prior summary layouts, totems, themes and natural celebration drain.
-- New actual-input checks: wheel zoom reaches a central target of half the polygon area, zooming out restores whole-region selection, preferences persist locally, owned-edge presses select without panning, empty-space dragging pans, and pulling a drag back home cancels.
-- A straight four-region corridor checks one-border and three-border reach snapping against the real movement engine. Previewed target equals committed target. Backward snapping is rejected. Losing the source before release prevents a command.
-- Two simulated multiplayer transports: pass seat ownership, acknowledgements, duplicate protection, shared-device seats and visual identity sync. Aiming preferences are not part of shared game settings.
-- Campaign structure checks and standalone HTML startup checks pass.
-- Physical touch-device ergonomics and WebRTC on separate real devices are not verified in this update. No repository push or deployment was performed.
+Completed checks:
 
-Runtime assets request v0.06. The original PlayLink module and both splash illustrations are retained unchanged.
+- **46 engine regression scenarios pass.** Exact one-for-one combat, conserving swarms, legal movement, CPU tactics, XP, readiness, progression and saves.
+- **55 map/start/campaign scenarios pass.** Every tier and capacity scale with 0–3 extra starts and eight players; exact starting totals; no inherited footholds across 14 rounds; old briefing-save repair; all six deterministic presets; corridor/ring/hub topology; connected archipelago sea routes; malformed/mixed/duplicate IDs and missing sea routes; JSON geometry reproduction; custom-map purchase limits; 15-round main-continent campaigns.
+- **Interface/native canvas checks pass with no recorded errors.** All six public preset setup flows; atlas region controls through continent/realm/district/patch; canvas click/double-tap; origin selection; fitting the exact opening campaign footprint; custom selection toggles; local save/load; export/copy/paste/file import; map-name escaping; validation states; tier change; guest read-only controls; and opening starting previews without disturbing the perk-summary layout.
+- **Simulated two-device adapter checks pass.** Custom-map setup creates identical region IDs on both clients, readiness/start synchronises, and a custom-map handoff validates. Existing tests cover seat permissions, acknowledgements, duplicate protection and shared-device seats.
+- **Campaign structure matrix passes.** New Bumblemain campaigns with 1, 2, 4 and 8 players each finish in 7 patch + 7 district + 1 global rounds. Pip has a shorter district chapter. Connectors can increase battlefield size; tested maximum was 80 territories.
+- **Standalone HTML check passes.** Five inline scripts, embedded styles and both artworks. It reaches a playable match without external runtime dependencies.
+- **Render audit.** Inspected native-canvas atlas renders including the complete ring and selected archipelago. Fit battlefield frames all included territories and keeps neighbours visible.
+
+Limits: these are engine/DOM/native-canvas and simulated-transport checks. Physical-device WebRTC, camera pairing and touch-device ergonomics were not verified. No repository push or live deployment was performed. The production PlayLink module and existing artwork are unchanged.

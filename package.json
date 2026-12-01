@@ -1,6 +1,6 @@
 {
   "name": "drag-nrule",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "description": "Optional development checks only. The game itself needs no npm dependencies.",
   "scripts": {
@@ -8,7 +8,8 @@
     "test:ui": "node tests/ui.test.cjs",
     "build": "python3 build-standalone.py",
     "test:standalone": "python3 build-standalone.py && node tests/standalone.test.cjs",
-    "test:campaign": "node tests/campaign.test.cjs"
+    "test:campaign": "node tests/campaign.test.cjs",
+    "test:maps": "node tests/maps.test.cjs"
   },
   "devDependencies": {
     "jsdom": "31.0.1",

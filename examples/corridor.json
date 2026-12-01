@@ -1,0 +1,22 @@
+{
+  "format": "dragnrule-map",
+  "version": 1,
+  "world": "wobble-1",
+  "name": "Narrow corridor",
+  "tier": 1,
+  "layout": "corridor",
+  "regions": [
+    "c0r0d0p0",
+    "c0r0d0p3",
+    "c0r0d26p8",
+    "c0r0d26p2",
+    "c0r0d26p4",
+    "c0r0d26p3",
+    "c0r0d8p2",
+    "c0r0d8p4",
+    "c0r0d5p0",
+    "c0r0d5p7",
+    "c0r0d5p6",
+    "c0r0d5p1"
+  ]
+}
